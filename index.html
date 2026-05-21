@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>FriendFinder</title>
+    <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<div id="auth-screen">
+    <div class="auth-box">
+        <h1>FriendFinder</h1>
+
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="login">Вхід</button>
+            <button class="tab-btn" data-tab="register">Реєстрація</button>
+        </div>
+
+        <div id="tab-login" class="tab-panel active">
+            <label>Email<input type="email" id="login-email" placeholder="user@mail.com"/></label>
+            <label>Пароль<input type="password" id="login-password" placeholder="••••"/></label>
+            <div id="login-error" class="err"></div>
+            <button id="login-btn" class="btn-main">Увійти</button>
+        </div>
+
+        <div id="tab-register" class="tab-panel">
+            <label>Ім'я<input type="text" id="reg-name" placeholder="Ваше ім'я"/></label>
+            <label>Email<input type="email" id="reg-email" placeholder="user@mail.com"/></label>
+            <label>Пароль<input type="password" id="reg-password" placeholder="мін. 4 символи"/></label>
+            <div id="reg-error" class="err"></div>
+            <button id="register-btn" class="btn-main">Зареєструватись</button>
+        </div>
+    </div>
+</div>
+
+<div id="app" style="display:none">
+    <header>
+        <span id="user-greeting"></span>
+        <button id="logout-btn">Вийти</button>
+    </header>
+
+    <div class="wrap">
+        <div class="controls">
+            <input type="text" id="search-input" placeholder="Пошук за іменем або email..."/>
+
+            <select id="sort-select">
+                <option value="">— Сортування —</option>
+                <option value="name-asc">Ім'я A→Z</option>
+                <option value="name-desc">Ім'я Z→A</option>
+                <option value="age-asc">Вік ↑</option>
+                <option value="age-desc">Вік ↓</option>
+                <option value="reg-asc">Реєстрація ↑</option>
+                <option value="reg-desc">Реєстрація ↓</option>
+            </select>
+
+            <select id="filter-gender">
+                <option value="">— Стать —</option>
+                <option value="male">Чоловіки</option>
+                <option value="female">Жінки</option>
+            </select>
+
+            <input type="number" id="filter-age-min" placeholder="Вік від" min="0" max="120"/>
+            <input type="number" id="filter-age-max" placeholder="Вік до" min="0" max="120"/>
+            <input type="text" id="filter-city" placeholder="Місто..."/>
+
+            <button id="fav-btn">★ Обрані</button>
+            <button id="reset-btn">Скинути</button>
+        </div>
+
+        <div id="status-msg" style="display:none" class="err-box"></div>
+        <div id="loader" style="display:none" class="loader">Завантаження...</div>
+        <div id="cards-grid"></div>
+        <div id="pagination"></div>
+    </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
